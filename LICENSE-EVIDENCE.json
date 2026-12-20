@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "terms_url": "https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+  "terms_sha256": "c1da5afe9ece362f57e0f351ff20e954f046a173c3a0d643b4c100d846977e33",
+  "terms_origin": "live fetch",
+  "documentation_url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+  "documentation_sha256": "79a6df0a9a7e0c2f355d011e03fc61fd582f45e3297c4cfb0487016e8d5c8107",
+  "documentation_captured": true,
+  "quoted_excerpt": "requires that data sets must be available without registration requirement, license requirement, or usage restrictions",
+  "excerpt_found": true,
+  "excerpt_match": "contiguous",
+  "scope": "Captured publisher bytes and quote presence; semantic applicability reviewed separately"
+}

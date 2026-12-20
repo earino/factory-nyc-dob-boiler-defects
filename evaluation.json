@@ -1,0 +1,68 @@
+{
+  "protocol": "Existing unmodified runner baseline on public validation only; no holdout scoring",
+  "rows": 93251,
+  "metrics": {
+    "full_model": {
+      "auc": 0.7284933158848562,
+      "brier": 0.06485598929610555
+    },
+    "majority_prior": {
+      "auc": 0.5,
+      "brier": 0.07026035123491385
+    },
+    "calendar_identity": {
+      "auc": 0.5780866020288091,
+      "brier": 0.08332154904716937
+    },
+    "persistence": {
+      "auc": 0.7048659334597975,
+      "brier": 0.06643745777525174
+    }
+  },
+  "by_year": {
+    "2023": {
+      "rows": 93251,
+      "positive_rate": 0.07593484252179601,
+      "metrics": {
+        "full_model": {
+          "auc": 0.7284933158848562,
+          "brier": 0.06485598929610555
+        },
+        "majority_prior": {
+          "auc": 0.5,
+          "brier": 0.07026035123491385
+        },
+        "calendar_identity": {
+          "auc": 0.5780866020288091,
+          "brier": 0.08332154904716937
+        },
+        "persistence": {
+          "auc": 0.7048659334597975,
+          "brier": 0.06643745777525174
+        }
+      }
+    }
+  },
+  "majority_accuracy": 0.924065157478204,
+  "calendar_identity_unseen_rows": 60752,
+  "persistence": {
+    "training_observed_rows": 309206,
+    "training_missing_rows": 0,
+    "validation_missing_rows": 0,
+    "prior_fallback_rows": 0,
+    "training_min": 0.0,
+    "training_max": 8.0,
+    "direction": 1,
+    "fallback_probability": 0.08550610272763141,
+    "uninformative_training_range": false,
+    "method": "Training min/max ranking; missing history or no varying training range uses training label prior. Not fitted calibration."
+  },
+  "limitations": [
+    "No uncertainty interval; observed differences do not establish universal headroom"
+  ],
+  "runner_files": {
+    "train.py": "a3c6bcf13735bc85c52129ded68f839090dffdc266ebc3810dc61b2e6ea5e7e8",
+    "validate.py": "b597e7f84fed614e64b4a86fbecbd6ec0145916a24d0d221a796586976418e7b",
+    "validate.sh": "3f06ca48f11c2e05d331b4d8394284925de660c1d4b086d2f8243959e83b7e6d"
+  }
+}

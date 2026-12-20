@@ -1,0 +1,49 @@
+{
+  "name": "nyc-dob-boiler-defects",
+  "description": "Will this New York City boiler's next initial annual compliance inspection find at least one defect?",
+  "target": "defect_found",
+  "positive_label": 1,
+  "id_columns": [
+    "tracking_number"
+  ],
+  "columns": [
+    "tracking_number",
+    "boiler_id",
+    "inspection_date",
+    "boiler_make",
+    "pressure_type",
+    "inspection_type",
+    "borough",
+    "building_boiler_count",
+    "prior_defect_count",
+    "prior_inspection_count",
+    "days_since_prior_inspection",
+    "inspection_year",
+    "defect_found"
+  ],
+  "rows": {
+    "train": 309206,
+    "eval": 93251,
+    "holdout": 93567
+  },
+  "positive_rate": {
+    "train": 0.08550610272763141,
+    "eval": 0.07593484252179601,
+    "holdout": 0.0679726826765847
+  },
+  "split": {
+    "eval": {
+      "end": "2024-01-01T00:00:00.000",
+      "start": "2023-01-01T00:00:00.000"
+    },
+    "holdout": {
+      "end": "2026-01-01T00:00:00.000",
+      "start": "2025-01-01T00:00:00.000"
+    },
+    "train": {
+      "end": "2022-01-01T00:00:00.000",
+      "start": "2018-01-01T00:00:00.000"
+    }
+  },
+  "split_description": "Chronological by inspection date: train 2018-01-01 to 2021-12-31; eval 2023-01-01 to 2023-12-31; holdout 2025-01-01 to 2025-12-31. Use 2022 and 2024 as 12-month embargo years: rows in those years are excluded from model fitting and evaluation but may be used as strictly earlier prior-history inputs. Freeze before any performance measurement."
+}

@@ -1,0 +1,95 @@
+{
+  "checks": [
+    {
+      "check": "source header contains required filing fields",
+      "observed": "columns ['Tracking Number', 'Boiler ID', 'Report Type', 'ApplicantFirst Name', 'Applicant Last Name', 'Applicant License Type', 'Applicant License Number', 'Owner First Name', 'Owner Last Name', 'Boiler Make', 'Boiler Model', 'Pressure Type', 'Inspection Type', 'Inspection Date', 'Defects Exist', 'LFF (45 Days)', 'LFF (180 Days)', 'Filing Fee', 'Total Amount Paid', 'Report Status', 'Bin Number']",
+      "expected": "required columns ['Tracking Number', 'Boiler ID', 'Report Type', 'Boiler Make', 'Pressure Type', 'Inspection Type', 'Inspection Date', 'Defects Exist', 'Bin Number']",
+      "passed": true
+    },
+    {
+      "check": "Report Type includes Initial filings",
+      "observed": "Initial count 885728; value counts 'Initial': 885728; 'Subsequent': 23655; 'BNR': 2687; 'Ext': 154",
+      "expected": "Initial filings present; other report type codes are counted and excluded from the scored population",
+      "passed": true
+    },
+    {
+      "check": "Defects Exist has both positive and negative labels among Initial filings",
+      "observed": "positive 70312; negative 815416; raw value counts 'No': 815416; 'Yes': 70312",
+      "expected": "Both positive and negative labels present among Initial filings using observed Yes or No or documented true or false values; other or blank values remain unlabeled",
+      "passed": true
+    },
+    {
+      "check": "Inspection Date parses to timestamps",
+      "observed": "valid dates 912224; invalid nonblank dates 0; min 1900-01-01 00:00:00; max 2026-12-18 00:00:00",
+      "expected": "At least one valid inspection date; invalid or missing dates are excluded from history and scored rows",
+      "passed": true
+    },
+    {
+      "check": "shipped stable IDs are nonempty and unique",
+      "observed": "empty IDs 0; duplicate IDs 0",
+      "expected": "Zero empty IDs and zero duplicate Tracking Number values",
+      "passed": true
+    },
+    {
+      "check": "target column is binary",
+      "observed": "target values [0, 1]",
+      "expected": "Only 0 and 1",
+      "passed": true
+    },
+    {
+      "check": "each scored split has positive and negative rows",
+      "observed": "train: rows 309206, positives 26439, negatives 282767; eval: rows 93251, positives 7081, negatives 86170; holdout: rows 93567, positives 6360, negatives 87207",
+      "expected": "Nonempty train, eval, and holdout with both classes present",
+      "passed": true
+    },
+    {
+      "check": "chronological split windows are ordered and disjoint",
+      "observed": "train max 2021-12-31 00:00:00; eval min 2023-01-01 00:00:00; eval max 2023-12-31 00:00:00; holdout min 2025-01-01 00:00:00",
+      "expected": "Train ends before eval starts and eval ends before holdout starts",
+      "passed": true
+    },
+    {
+      "check": "embargo and partial years are absent from scored output",
+      "observed": "years present [2018, 2019, 2020, 2021, 2023, 2025]; forbidden years []",
+      "expected": "No 2022, 2024, or 2026 rows in train, eval, or holdout",
+      "passed": true
+    },
+    {
+      "check": "every declared feature has nonempty shipped coverage",
+      "observed": "nonempty counts {'boiler_make': 472367, 'pressure_type': 496024, 'inspection_type': 496024, 'borough': 496024, 'building_boiler_count': 496024, 'prior_defect_count': 496024, 'prior_inspection_count': 496024, 'days_since_prior_inspection': 496024, 'inspection_year': 496024}",
+      "expected": "Each feature has at least one nonempty value; missing values are not zero-filled",
+      "passed": true
+    },
+    {
+      "check": "Pressure Type values among shipped rows are publisher categories",
+      "observed": "values ['High Pressure', 'Low Pressure']",
+      "expected": "Low Pressure and High Pressure plus missing",
+      "passed": true
+    },
+    {
+      "check": "Inspection Type values among shipped rows are publisher categories",
+      "observed": "values ['External', 'Internal']",
+      "expected": "Internal and External plus missing",
+      "passed": true
+    },
+    {
+      "check": "prior-history features are causal and based on earlier Initial filings",
+      "observed": "rows with prior_inspection_count below one or missing 0; rows with negative or missing days_since_prior_inspection 0",
+      "expected": "Every shipped row has at least one strictly earlier Initial filing and a nonnegative day count",
+      "passed": true
+    },
+    {
+      "check": "building_boiler_count is nonnegative and missing only when Bin Number is missing",
+      "observed": "negative values 0; unexpected missing values 0; missing Bin Number rows 0",
+      "expected": "Nonnegative integer counts; missing only where Bin Number is missing",
+      "passed": true
+    },
+    {
+      "check": "days_since_prior_inspection is a nonnegative integer day count",
+      "observed": "sample [{'inspection_date': '2018-01-01T00:00:00', 'days_since_prior_inspection': 46.0}, {'inspection_date': '2018-01-01T00:00:00', 'days_since_prior_inspection': 46.0}, {'inspection_date': '2018-01-01T00:00:00', 'days_since_prior_inspection': 46.0}]; minimum 1.0",
+      "expected": "Unit is calendar days; strict prior filing; nonnegative integer",
+      "passed": true,
+      "kind": "unit"
+    }
+  ]
+}

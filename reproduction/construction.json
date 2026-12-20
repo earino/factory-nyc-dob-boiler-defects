@@ -1,0 +1,287 @@
+{
+  "construction_notes": "prior_failure contained no diagnostic message beyond worker exit code 1, so I treated the likely cause as the bounded worker cost of the previous per-row double pass over roughly 909k source rows. I replaced that pass with vectorized date-level aggregation while preserving the frozen target, features, carry and ID columns, and split windows. All Initial rows with valid dates and nonempty Boiler ID are grouped by Boiler ID and inspection timestamp; prior_inspection_count and prior_defect_count are cumulative sums shifted past the current timestamp, and days_since_prior_inspection uses the previous distinct timestamp. Same-timestamp rows are not visible. building_boiler_count is built from the first occurrence of each Bin Number and Boiler ID across all report types, then counted strictly before each scored timestamp with merge_asof; missing BIN remains missing rather than zero. The exact live header is used: Tracking Number, Boiler ID, Report Type, Boiler Make, Pressure Type, Inspection Type, Inspection Date, Defects Exist, Bin Number. Report Type Initial is selected after trimming and casefolding; other report codes are counted and excluded. Defects Exist maps to 1 for observed Yes or documented true and to 0 for observed No or documented false; blank or other values remain unlabeled and are excluded, never negative. Invalid or missing dates are excluded from history and scored rows. Splits remain half-open train 2018-01-01 through 2022-01-01, eval 2023-01-01 through 2024-01-01, and holdout 2025-01-01 through 2026-01-01; 2022 and 2024 are embargo years usable only as earlier history and 2026 is outside the frozen windows. Checks cover the header, report-type coverage, both defect classes, date parsing, stable IDs, binary target, split class coverage, chronology, embargo exclusion, feature coverage, pressure and inspection categories in shipped rows, causal prior history, building-count missingness, and a day-count unit check. The prior checks were not removed. Missing semantic evidence: the supplied research does not quote field-level definitions for Boiler Make, Pressure Type, Inspection Type, or a complete Boiler ID to borough mapping; the current snapshot cannot prove pre-inspection visibility or revision history; no publisher reporting period or publication lag is documented, so timing remains event-time and unverified. The feature named borough is the first character of Boiler ID, not a verified borough code. No label-derived group rates are constructed; prior_defect_count is a per-boiler count of strictly earlier Initial labels, so later scored labels cannot change earlier rows. The quality descriptor, references, and source access recipe are unchanged; no target, feature selection, threshold, or split was changed in response to scores.",
+  "quality": {
+    "carry_columns": [
+      "boiler_id"
+    ],
+    "contract": {
+      "limitations": [
+        "Current-vintage Socrata snapshot: historical row revisions and overwrites are not observable, so pre-inspection availability is retrospective and unverified.",
+        "Scored rows are limited to train 2018-2021, eval 2023, and holdout 2025; 2022 and 2024 are embargo years and 2026 partial-year rows are not shipped.",
+        "Defects Exist is inspector-recorded and may vary by inspector and inspection type; it is not an independent engineering assessment.",
+        "Boilers repeat across years; chronological splits and prior-only features reduce but do not eliminate boiler-level overlap.",
+        "Missing Boiler Make, Pressure Type, Inspection Type, or BIN values are preserved as missing, not zero-filled; applicant and owner names and license numbers are dropped.",
+        "No publisher reporting period or publication lag is documented; timing is event-time and unverified.",
+        "No causal claim: associations may reflect building age, maintenance practices, or inspector behavior.",
+        "No label-derived group rates are constructed; prior_defect_count is a per-boiler historical count from strictly earlier Initial filings."
+      ]
+    },
+    "evaluation_contract": {
+      "access": "isolated_rows",
+      "cross_row_audit": {
+        "auxiliary_files_review": "Only public/train.csv, public/eval.csv, and private/holdout.csv are written; no fixture labels or answer scaffolds.",
+        "probes": [],
+        "rationale": "Chronological fixed windows; prior-history features are computed in one strictly earlier timestamp pass; no label-derived group rates."
+      },
+      "feature_evidence": {
+        "boiler_id": {
+          "availability": "Observed in source rows as Boiler ID; shipped as carry identifier for entity overlap and the persistence reference.",
+          "source": "Live Socrata export header and rows; https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+          "status": "verified"
+        },
+        "boiler_make": {
+          "availability": "Observed as Boiler Make; assumed known from the boiler record or prior filings before the scored inspection. Current snapshot does not prove historical pre-inspection visibility. Missing values are left missing.",
+          "source": "Live Socrata export header and rows; https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+          "status": "assumed"
+        },
+        "borough": {
+          "availability": "Derived from the first character of Boiler ID; the full code-to-borough mapping is not independently quoted, so the shipped value is the first-character code and is assumed available before the inspection.",
+          "source": "Constructed from the observed Boiler ID column; task research at https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+          "status": "assumed"
+        },
+        "building_boiler_count": {
+          "availability": "Constructed from strictly earlier filings at the same BIN; missing BIN is left missing, not zero. Assumed available at prediction time because the current snapshot does not prove historical row visibility.",
+          "source": "Constructed from live Socrata rows using Boiler ID, Bin Number, and Inspection Date; https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+          "status": "assumed"
+        },
+        "days_since_prior_inspection": {
+          "availability": "Constructed as calendar days from the most recent strictly earlier Initial filing. Missing only when no earlier Initial filing exists; such rows are excluded by the population rule. Assumed available at prediction time.",
+          "source": "Constructed from live Socrata Initial rows using Boiler ID and Inspection Date; https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+          "status": "assumed"
+        },
+        "inspection_date": {
+          "availability": "Observed as Inspection Date; parsed to event timestamp and used for split windows and strict prior-only ordering.",
+          "source": "Live Socrata export header and rows; https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+          "status": "verified"
+        },
+        "inspection_type": {
+          "availability": "Observed as Inspection Type; assumed scheduled before the inspection. Current snapshot does not prove historical pre-inspection visibility. Missing values are left missing.",
+          "source": "Live Socrata export header and rows; https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+          "status": "assumed"
+        },
+        "inspection_year": {
+          "availability": "Derived from the scored Inspection Date; used as calendar context and split-year validation.",
+          "source": "Constructed from the observed Inspection Date column; https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+          "status": "verified"
+        },
+        "pressure_type": {
+          "availability": "Observed as Pressure Type; assumed known before the inspection. Current snapshot does not prove historical pre-inspection visibility. Missing values are left missing.",
+          "source": "Live Socrata export header and rows; https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+          "status": "assumed"
+        },
+        "prior_defect_count": {
+          "availability": "Constructed from strictly earlier Initial filings with Defects Exist Yes. Earlier missing labels are not counted as No; no current-row or later-row label is used. Assumed available at prediction time.",
+          "source": "Constructed from live Socrata Initial rows using Boiler ID, Inspection Date, and Defects Exist; https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+          "status": "assumed"
+        },
+        "prior_inspection_count": {
+          "availability": "Constructed from strictly earlier Initial filings, including earlier filings with missing Defects Exist. No current-row or later-row information is used. Assumed available at prediction time.",
+          "source": "Constructed from live Socrata Initial rows using Boiler ID and Inspection Date; https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+          "status": "assumed"
+        },
+        "tracking_number": {
+          "availability": "Observed in source rows as Tracking Number; shipped as the stable row ID.",
+          "source": "Live Socrata export header and rows; https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+          "status": "verified"
+        }
+      },
+      "limitations": [
+        "Current-vintage Socrata snapshot: historical row revisions and overwrites are not observable, so pre-inspection availability is retrospective and unverified.",
+        "Scored rows are limited to train 2018-2021, eval 2023, and holdout 2025; 2022 and 2024 are embargo years and 2026 partial-year rows are not shipped.",
+        "Defects Exist is inspector-recorded and may vary by inspector and inspection type; it is not an independent engineering assessment.",
+        "Boilers repeat across years; chronological splits and prior-only features reduce but do not eliminate boiler-level overlap.",
+        "Missing Boiler Make, Pressure Type, Inspection Type, or BIN values are preserved as missing, not zero-filled; applicant and owner names and license numbers are dropped.",
+        "No publisher reporting period or publication lag is documented; timing is event-time and unverified.",
+        "No causal claim: associations may reflect building age, maintenance practices, or inspector behavior.",
+        "No label-derived group rates are constructed; prior_defect_count is a per-boiler historical count from strictly earlier Initial filings."
+      ],
+      "selection": {
+        "evidence": "Rows are Initial filings with a valid inspection date, a Yes or No Defects Exist answer, and at least one strictly earlier Initial filing for the same Boiler ID. Features use only strictly earlier inspection timestamps. Splits are fixed half-open inspection-date windows. No holdout is used to choose the target, features, thresholds, or splits.",
+        "kind": "prediction_time"
+      },
+      "training_label_timing": "unverified",
+      "use": "retrospective_research",
+      "vintage": {
+        "evidence": "The live download is the current Socrata export from the source URL. NYC Open Data is a current-vintage, daily-updated snapshot that does not expose historical row versions, so this is a retrospective reconstruction from the current snapshot rather than proof of historical operational availability. The observed header is the live first line.",
+        "kind": "current_snapshot"
+      }
+    },
+    "event_key_column": "inspection_date",
+    "expected_duplicate_ids": 0,
+    "features": [
+      "boiler_make",
+      "pressure_type",
+      "inspection_type",
+      "borough",
+      "building_boiler_count",
+      "prior_defect_count",
+      "prior_inspection_count",
+      "days_since_prior_inspection",
+      "inspection_year"
+    ],
+    "features_documented_at": "prediction_time",
+    "high_cardinality_columns": [
+      "tracking_number",
+      "boiler_id",
+      "inspection_date"
+    ],
+    "id_columns": [
+      "tracking_number"
+    ],
+    "label_source_columns": [
+      "Defects Exist"
+    ],
+    "measurements": [
+      {
+        "column": "Defects Exist",
+        "frame": "Inspector-recorded Yes or No outcome on the scored initial annual compliance filing",
+        "unit": "binary"
+      },
+      {
+        "column": "prior_defect_count",
+        "frame": "Count of strictly earlier Initial filings for the same boiler with Defects Exist Yes",
+        "unit": "count"
+      },
+      {
+        "column": "days_since_prior_inspection",
+        "frame": "Calendar-day difference from the most recent strictly earlier Initial filing",
+        "unit": "days"
+      }
+    ],
+    "name": "nyc-dob-boiler-next-inspection-defect",
+    "positive_label": 1,
+    "post_hoc_columns": [
+      "Report Status",
+      "Filing Fee",
+      "Total Amount Paid",
+      "LFF (45 Days)",
+      "LFF (180 Days)"
+    ],
+    "selection": {
+      "evidence": "Rows are Initial filings with a valid inspection date, a Yes or No Defects Exist answer, and at least one strictly earlier Initial filing for the same Boiler ID. Features use only strictly earlier inspection timestamps. Splits are fixed half-open inspection-date windows. No holdout is used to choose the target, features, thresholds, or splits.",
+      "kind": "prediction_time"
+    },
+    "split_windows": {
+      "eval": {
+        "end": "2024-01-01T00:00:00.000",
+        "start": "2023-01-01T00:00:00.000"
+      },
+      "holdout": {
+        "end": "2026-01-01T00:00:00.000",
+        "start": "2025-01-01T00:00:00.000"
+      },
+      "train": {
+        "end": "2022-01-01T00:00:00.000",
+        "start": "2018-01-01T00:00:00.000"
+      }
+    },
+    "splits": {
+      "eval": "public/eval.csv",
+      "holdout": "private/holdout.csv",
+      "train": "public/train.csv"
+    },
+    "target": "defect_found",
+    "task": {
+      "decision_user": "A building owner, manager, or NYC Department of Buildings Boiler Unit planner deciding which boilers to prioritize for preventive maintenance or follow-up before the annual inspection.",
+      "features": [
+        {
+          "availability": "Known from the boiler record or prior filings before the inspection; missing values are left missing, not imputed. Coverage is expected to be sparse.",
+          "evidence_url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+          "meaning": "Manufacturer recorded for the boiler.",
+          "name": "boiler_make"
+        },
+        {
+          "availability": "Equipment and regulatory attribute assumed known before the inspection. Missing or blank values are preserved, not zero-filled.",
+          "evidence_url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+          "meaning": "Low-pressure or high-pressure boiler category.",
+          "name": "pressure_type"
+        },
+        {
+          "availability": "Scheduled inspection type assumed known before the inspection. Missing or blank values are preserved, not zero-filled.",
+          "evidence_url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+          "meaning": "Internal DOB staff inspection or External owner-hired inspector inspection.",
+          "name": "inspection_type"
+        },
+        {
+          "availability": "Derived from the device identifier before the inspection; the full code-to-borough mapping is not independently quoted, so the shipped value is the first-character code. Missing Boiler ID yields missing.",
+          "evidence_url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+          "meaning": "Borough code taken from the first character of Boiler ID.",
+          "name": "borough"
+        },
+        {
+          "availability": "Derived from earlier filings only. Missing BIN yields missing, not zero; zero means no earlier boilers at that BIN.",
+          "evidence_url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+          "meaning": "Number of distinct boiler devices recorded at the same BIN in strictly earlier filings.",
+          "name": "building_boiler_count"
+        },
+        {
+          "availability": "Derived from earlier Initial filings only. Earlier missing labels are not counted as No; the current row and later rows are never used.",
+          "evidence_url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+          "meaning": "Number of the boiler's strictly earlier Initial inspections with Defects Exist Yes.",
+          "name": "prior_defect_count"
+        },
+        {
+          "availability": "Derived from earlier Initial filings only, including earlier filings with missing Defects Exist. Same-timestamp and later rows are excluded.",
+          "evidence_url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+          "meaning": "Number of the boiler's strictly earlier Initial inspections.",
+          "name": "prior_inspection_count"
+        },
+        {
+          "availability": "Derived from earlier Initial filings only. Missing only when no earlier Initial filing exists; such rows are excluded by the population rule.",
+          "evidence_url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+          "meaning": "Calendar days since the boiler's most recent strictly earlier Initial inspection.",
+          "name": "days_since_prior_inspection"
+        },
+        {
+          "availability": "Known at prediction time from the scheduled inspection year; used only as calendar context and split-year check, not as a threshold.",
+          "evidence_url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+          "meaning": "Calendar year of the scored inspection date.",
+          "name": "inspection_year"
+        }
+      ],
+      "outcome_horizon": "The scored annual Initial inspection for the row, which is the next annual Initial inspection relative to the earlier history used for features.",
+      "population": "Initial annual compliance filings where Report Type is Initial, for low- and high-pressure boilers, with a recorded Inspection Date, a Yes or No Defects Exist answer, and at least one strictly earlier Initial filing for the same Boiler ID. Scored rows are restricted to the frozen windows train 2018-2021, eval 2023, and holdout 2025; 2022 and 2024 are embargo years usable only as earlier history, and 2026 partial-year rows in the current snapshot are outside the frozen windows and are not shipped. Subsequent, correction, BNR, and Ext report types and rows with missing labels are excluded. Missing Pressure Type values are preserved as missing, not imputed.",
+      "prediction_time": "Before the scored annual inspection, using only filings with strictly earlier inspection dates for the same boiler and building. No publisher reporting lag is documented; event-time availability is unverified. Fixed scored windows are train 2018-2021, eval 2023, and holdout 2025, with 2022 and 2024 as embargo years.",
+      "question": "Will this New York City boiler's next initial annual compliance inspection find at least one defect?",
+      "simple_references": "Majority class of no defects, about 92 percent; persistence from prior_defect_count on the same boiler; calendar and identity controls using borough, pressure type, inspection type, and inspection year.",
+      "split_policy": "Chronological by Inspection Date: train 2018-01-01 through 2021-12-31; eval 2023-01-01 through 2023-12-31; holdout 2025-01-01 through 2025-12-31. 2022 and 2024 are 12-month embargo years excluded from model fitting and evaluation but usable as strictly earlier prior-history inputs. 2026 partial-year rows in the current snapshot are outside the frozen windows and are not shipped. Freeze before any performance measurement.",
+      "target": "1 if Defects Exist is Yes on the scored Initial annual compliance filing; 0 if No.",
+      "usefulness": "Prioritize boilers for preventive maintenance and follow-up before the annual inspection from equipment, building, and prior-inspection history. It is not a copy of a field because the label is the current inspection outcome and all post-inspection fields, applicant identity, owner identity, and license numbers are excluded."
+    },
+    "time_column": "inspection_date",
+    "timing": {
+      "features": {
+        "period": null,
+        "published_days_after_period_end": null,
+        "source_kind": "administrative_record"
+      },
+      "observations": [],
+      "prediction_instant": {
+        "citation": "The source records Inspection Date on the filing; no publisher reporting period or publication lag is documented. Prediction is before the scored inspection, using only strictly earlier filings.",
+        "days_after_period_end": null,
+        "kind": "event_time",
+        "period": null
+      },
+      "row_selection": {
+        "fields": [
+          "Report Type",
+          "Inspection Date",
+          "Defects Exist",
+          "Boiler ID"
+        ],
+        "rule": "Keep Report Type Initial rows with a recorded Inspection Date and a Yes or No Defects Exist answer and at least one strictly earlier Initial filing for the same Boiler ID; assign fixed half-open inspection-date windows train 2018-2021, eval 2023, holdout 2025; 2022 and 2024 are excluded from scored splits but may be earlier history."
+      }
+    },
+    "vintage": {
+      "evidence": "The live download is the current Socrata export from the source URL. NYC Open Data is a current-vintage, daily-updated snapshot that does not expose historical row versions, so this is a retrospective reconstruction from the current snapshot rather than proof of historical operational availability. The observed header is the live first line.",
+      "kind": "current_snapshot"
+    }
+  },
+  "references": {
+    "entity_columns": [
+      "boiler_id"
+    ],
+    "persistence_column": "prior_defect_count",
+    "persistence_direction": 1
+  }
+}

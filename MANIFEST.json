@@ -1,0 +1,369 @@
+{
+  "schema": "factory-1",
+  "dataset": "nyc-dob-boiler-defects",
+  "version": "v-3e073c54b80b7247",
+  "artifact_version": "0bb2eebee22958d16087c5effd2bb330607201041fec75350e788a40eec85e34",
+  "assets": {
+    "LICENSE-EVIDENCE.json": {
+      "sha256": "164d1b0fca3a3d3b61502c5d0a6a232edca6191849adaccb1677997f3b32c85c",
+      "bytes": 766,
+      "asset_name": "LICENSE-EVIDENCE.json"
+    },
+    "LICENSE.md": {
+      "sha256": "4aef1a38fbff3bd17ed84f1e5c6fedc662e198f057642d1502a14061f80c2ed3",
+      "bytes": 920,
+      "asset_name": "LICENSE.md"
+    },
+    "README.md": {
+      "sha256": "35880e6bf7f715e863d9c1890a5171361e8d2a2123ec459c78a39aa39d988dbe",
+      "bytes": 4682,
+      "asset_name": "README.md"
+    },
+    "SOURCES.json": {
+      "sha256": "7a7855f7be1991a35962c51d5ab4da30c3ead827b752292bd302ae035b8ab09c",
+      "bytes": 948,
+      "asset_name": "SOURCES.json"
+    },
+    "evaluation.json": {
+      "sha256": "1d641a930e51c356f2375a1fb78f4d7566025a84e68412cc2e655b48e71b8037",
+      "bytes": 2023,
+      "asset_name": "evaluation.json"
+    },
+    "extract/meta.json": {
+      "sha256": "3962be04a82175326cdddc62bfbe2b651a6935fb01728a3958e265acbb22e07b",
+      "bytes": 1481,
+      "asset_name": "extract__meta.json"
+    },
+    "extract/private/holdout.csv": {
+      "sha256": "eedd47cc785ba83caa4f28af1c13d83671a947e8a526f7d9c3f0d98eac5aedea",
+      "bytes": 10842026,
+      "asset_name": "extract__private__holdout.csv"
+    },
+    "extract/public/eval.csv": {
+      "sha256": "b956ac29c8ff04f8bfe76996b861f214742d995a42355c7a024c63713340fbd3",
+      "bytes": 10827604,
+      "asset_name": "extract__public__eval.csv"
+    },
+    "extract/public/train.csv": {
+      "sha256": "5cf5269eb7da9e7b435f8a558f41ebebd3fe0e0caf5c3d4589a35c985fdf93c2",
+      "bytes": 35927186,
+      "asset_name": "extract__public__train.csv"
+    },
+    "extract/quality.json": {
+      "sha256": "17c4c58de7fbb9f333fa10588e9b0b864c2b382978746cdfbf6b344ae5db97e0",
+      "bytes": 23077,
+      "asset_name": "extract__quality.json"
+    },
+    "get_dataset.py": {
+      "sha256": "fad89222d50f9d9709225c34909be74c591df409c08b8b5951eba9d3cadfdd48",
+      "bytes": 3680,
+      "asset_name": "get_dataset.py"
+    },
+    "qualification.json": {
+      "sha256": "893a8e62556699cf9397a90e357442f6d2a22cd53385b33e2416295f3caf641e",
+      "bytes": 19162,
+      "asset_name": "qualification.json"
+    },
+    "reproduction/LICENSE-CC0-1.0.txt": {
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "bytes": 7048,
+      "asset_name": "reproduction__LICENSE-CC0-1.0.txt"
+    },
+    "reproduction/LICENSE-MIT.txt": {
+      "sha256": "56b932ff064e5da113ae10175c8546325f64f26e1ece71683ffcbf8b2304fe1c",
+      "bytes": 1124,
+      "asset_name": "reproduction__LICENSE-MIT.txt"
+    },
+    "reproduction/artifact_scrub.py": {
+      "sha256": "8c663253e691a7b8751f9c853b40a3752a833360caafb1ea8e8f534e64af4b68",
+      "bytes": 11369,
+      "asset_name": "reproduction__artifact_scrub.py"
+    },
+    "reproduction/build.py": {
+      "sha256": "cf14844c5d8d9240e685be2658efa57a91382803b086e9b3f4486f05d8353d01",
+      "bytes": 24622,
+      "asset_name": "reproduction__build.py"
+    },
+    "reproduction/construction.json": {
+      "sha256": "29c72fdd557c2a9887dbeb9aa270ba626aeb284e4a899b18fba317edec535d0e",
+      "bytes": 22676,
+      "asset_name": "reproduction__construction.json"
+    },
+    "reproduction/dataset_package.py": {
+      "sha256": "c2364defe58dcc99322be59a1bb04894ce00e823ce37afeb37bc31012f744327",
+      "bytes": 7927,
+      "asset_name": "reproduction__dataset_package.py"
+    },
+    "reproduction/dataset_run.py": {
+      "sha256": "8085fae14d6e93b852e692e18c1ef72113a3601f48f78901b6d1ae6db278de57",
+      "bytes": 12381,
+      "asset_name": "reproduction__dataset_run.py"
+    },
+    "reproduction/get_dataset.py": {
+      "sha256": "fad89222d50f9d9709225c34909be74c591df409c08b8b5951eba9d3cadfdd48",
+      "bytes": 3680,
+      "asset_name": "reproduction__get_dataset.py"
+    },
+    "reproduction/leakage_battery.py": {
+      "sha256": "adbf7ee0aca0012b78cc1f1e4aeb968a23717cae30f66a02e080215e75f830e3",
+      "bytes": 17379,
+      "asset_name": "reproduction__leakage_battery.py"
+    },
+    "reproduction/provenance.json": {
+      "sha256": "109a3e22cdc4b4a3d7f51bfa664bc2c3a690f05f875186b15fdbceac696edc95",
+      "bytes": 573,
+      "asset_name": "reproduction__provenance.json"
+    },
+    "reproduction/qualify_dataset.py": {
+      "sha256": "bff6d43d0904182e2612c32bab702e41addbf389904a236c209e78be39e37a6b",
+      "bytes": 66067,
+      "asset_name": "reproduction__qualify_dataset.py"
+    },
+    "reproduction/recovery_recipes.py": {
+      "sha256": "f64c542fcda232169c95ace17421b45275194b934938c0ea4c9b68e6f844ad0e",
+      "bytes": 17609,
+      "asset_name": "reproduction__recovery_recipes.py"
+    },
+    "reproduction/requirements.txt": {
+      "sha256": "5c72f3268174d20364624f76680e189c408a05dba2e7b8cfe12d077b3865e7f0",
+      "bytes": 160,
+      "asset_name": "reproduction__requirements.txt"
+    },
+    "reproduction/source.json": {
+      "sha256": "b75e34b0bf5f9452cde256c090ef57828b44fb6f0026e81c7001237432f243a3",
+      "bytes": 12811,
+      "asset_name": "reproduction__source.json"
+    },
+    "reproduction/source_io.py": {
+      "sha256": "4523814fd66138392398b04bf4b9e880a188c5146b035717d61fb4f2e35a7265",
+      "bytes": 6405,
+      "asset_name": "reproduction__source_io.py"
+    },
+    "reproduction/train.py": {
+      "sha256": "a3c6bcf13735bc85c52129ded68f839090dffdc266ebc3810dc61b2e6ea5e7e8",
+      "bytes": 2500,
+      "asset_name": "reproduction__train.py"
+    },
+    "reproduction/validate.py": {
+      "sha256": "b597e7f84fed614e64b4a86fbecbd6ec0145916a24d0d221a796586976418e7b",
+      "bytes": 1277,
+      "asset_name": "reproduction__validate.py"
+    },
+    "reproduction/validate.sh": {
+      "sha256": "3f06ca48f11c2e05d331b4d8394284925de660c1d4b086d2f8243959e83b7e6d",
+      "bytes": 482,
+      "asset_name": "reproduction__validate.sh"
+    },
+    "source-checks.json": {
+      "sha256": "34632fd826610679ea21a23cd477ed1312575a455a7cb4dd49cfb7ba1533d23e",
+      "bytes": 5320,
+      "asset_name": "source-checks.json"
+    },
+    "source-snapshot.tar.gz": {
+      "sha256": "1e2856add9d4c27431ec3e85b1734dd3150a02b73085a74748995e6c1c636d7e",
+      "bytes": 27926699,
+      "asset_name": "source-snapshot.tar.gz"
+    },
+    "verify_dataset.py": {
+      "sha256": "f4a4bb7f565cdbd075c520621f881876b491eaed91a5e6e70afb31e4753f9834",
+      "bytes": 1276,
+      "asset_name": "verify_dataset.py"
+    }
+  },
+  "source": {
+    "attribution": "Department of Buildings (DOB)",
+    "citation": "",
+    "documentation_url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+    "license": "NYC Open Data Terms of Use - no license requirement or usage restrictions (Local Law 11 of 2012, \u00a7 23-502(d))",
+    "publisher": "New York City Department of Buildings (DOB), via NYC Open Data",
+    "redistribution": true,
+    "terms_excerpt": "requires that data sets must be available without registration requirement, license requirement, or usage restrictions",
+    "terms_url": "https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+    "urls": [
+      "https://data.cityofnewyork.us/api/v3/views/52dp-yji6/export.csv?accessType=DOWNLOAD"
+    ]
+  },
+  "task": {
+    "decision_user": "A building owner/manager or NYC Department of Buildings Boiler Unit planner deciding which boilers to prioritize for preventive maintenance or follow-up before the annual inspection.",
+    "features": [
+      {
+        "availability": "Observed as Boiler Make; assumed known from the boiler record or prior filings before the scored inspection. Current snapshot does not prove historical pre-inspection visibility. Missing values are left missing.",
+        "evidence_url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+        "meaning": "Manufacturer recorded for the boiler.",
+        "name": "boiler_make"
+      },
+      {
+        "availability": "Observed as Pressure Type; assumed known before the inspection. Current snapshot does not prove historical pre-inspection visibility. Missing values are left missing.",
+        "evidence_url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+        "meaning": "Low-pressure or high-pressure boiler category.",
+        "name": "pressure_type"
+      },
+      {
+        "availability": "Observed as Inspection Type; assumed scheduled before the inspection. Current snapshot does not prove historical pre-inspection visibility. Missing values are left missing.",
+        "evidence_url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+        "meaning": "Internal DOB staff inspection or External owner-hired inspector inspection.",
+        "name": "inspection_type"
+      },
+      {
+        "availability": "Derived from the first character of Boiler ID; the full code-to-borough mapping is not independently quoted, so the shipped value is the first-character code and is assumed available before the inspection.",
+        "evidence_url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+        "meaning": "Borough code taken from the first character of Boiler ID.",
+        "name": "borough"
+      },
+      {
+        "availability": "Constructed from strictly earlier filings at the same BIN; missing BIN is left missing, not zero. Assumed available at prediction time because the current snapshot does not prove historical row visibility.",
+        "evidence_url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+        "meaning": "Number of distinct boiler devices recorded at the same BIN in strictly earlier filings.",
+        "name": "building_boiler_count"
+      },
+      {
+        "availability": "Constructed from strictly earlier Initial filings with Defects Exist Yes. Earlier missing labels are not counted as No; no current-row or later-row label is used. Assumed available at prediction time.",
+        "evidence_url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+        "meaning": "Number of the boiler's strictly earlier Initial inspections with Defects Exist Yes.",
+        "name": "prior_defect_count"
+      },
+      {
+        "availability": "Constructed from strictly earlier Initial filings, including earlier filings with missing Defects Exist. No current-row or later-row information is used. Assumed available at prediction time.",
+        "evidence_url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+        "meaning": "Number of the boiler's strictly earlier Initial inspections.",
+        "name": "prior_inspection_count"
+      },
+      {
+        "availability": "Constructed as calendar days from the most recent strictly earlier Initial filing. Missing only when no earlier Initial filing exists; such rows are excluded by the population rule. Assumed available at prediction time.",
+        "evidence_url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+        "meaning": "Calendar days since the boiler's most recent strictly earlier Initial inspection.",
+        "name": "days_since_prior_inspection"
+      },
+      {
+        "availability": "Derived from the scored Inspection Date; used as calendar context and split-year validation.",
+        "evidence_url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+        "meaning": "Calendar year of the scored inspection date.",
+        "name": "inspection_year"
+      }
+    ],
+    "outcome_horizon": "The next initial annual inspection conducted in that calendar year, typically within 12 months.",
+    "population": "Initial annual compliance filings where Report Type is Initial, for low- and high-pressure boilers, with a recorded Inspection Date, a Yes or No Defects Exist answer, and at least one strictly earlier Initial filing for the same Boiler ID. Scored rows are restricted to the frozen windows train 2018-2021, eval 2023, and holdout 2025; 2022 and 2024 are embargo years usable only as earlier history, and 2026 partial-year rows in the current snapshot are outside the frozen windows and are not shipped. Subsequent, correction, BNR, and Ext report types and rows with missing labels are excluded. Missing Pressure Type values are preserved as missing, not imputed.",
+    "prediction_time": "Before the scored annual inspection, using only filings with strictly earlier inspection dates for the same boiler and building. No publisher reporting lag is documented; event-time availability is unverified. Fixed scored windows are train 2018-2021, eval 2023, and holdout 2025, with 2022 and 2024 as embargo years.",
+    "question": "Will this New York City boiler's next initial annual compliance inspection find at least one defect?",
+    "simple_references": "Majority class of no defects, about 92 percent; persistence from prior_defect_count on the same boiler; calendar and identity controls using borough, pressure type, inspection type, and inspection year.",
+    "split_policy": "Chronological by inspection date: train 2018-01-01 to 2021-12-31; eval 2023-01-01 to 2023-12-31; holdout 2025-01-01 to 2025-12-31. Use 2022 and 2024 as 12-month embargo years: rows in those years are excluded from model fitting and evaluation but may be used as strictly earlier prior-history inputs. Freeze before any performance measurement.",
+    "target": "1 if defects_exist == 'Yes' on the boiler's next initial annual compliance inspection; 0 if 'No'.",
+    "usefulness": "Prioritize boilers for preventive maintenance and follow-up before the annual inspection from equipment, building, and prior-inspection history. It is not a copy of a field because the label is the current inspection outcome and all post-inspection fields, applicant identity, owner identity, and license numbers are excluded."
+  },
+  "rows": {
+    "train": 309206,
+    "eval": 93251,
+    "holdout": 93567
+  },
+  "evaluation_contract": {
+    "access": "isolated_rows",
+    "cross_row_audit": {
+      "auxiliary_files_review": "Only public/train.csv, public/eval.csv, and private/holdout.csv are written; no fixture labels or answer scaffolds.",
+      "probes": [],
+      "rationale": "Chronological fixed windows; prior-history features are computed in one strictly earlier timestamp pass; no label-derived group rates."
+    },
+    "feature_evidence": {
+      "boiler_id": {
+        "availability": "Observed in source rows as Boiler ID; shipped as carry identifier for entity overlap and the persistence reference.",
+        "source": "Live Socrata export header and rows; https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+        "status": "verified"
+      },
+      "boiler_make": {
+        "availability": "Observed as Boiler Make; assumed known from the boiler record or prior filings before the scored inspection. Current snapshot does not prove historical pre-inspection visibility. Missing values are left missing.",
+        "source": "Live Socrata export header and rows; https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+        "status": "assumed"
+      },
+      "borough": {
+        "availability": "Derived from the first character of Boiler ID; the full code-to-borough mapping is not independently quoted, so the shipped value is the first-character code and is assumed available before the inspection.",
+        "source": "Constructed from the observed Boiler ID column; task research at https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+        "status": "assumed"
+      },
+      "building_boiler_count": {
+        "availability": "Constructed from strictly earlier filings at the same BIN; missing BIN is left missing, not zero. Assumed available at prediction time because the current snapshot does not prove historical row visibility.",
+        "source": "Constructed from live Socrata rows using Boiler ID, Bin Number, and Inspection Date; https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+        "status": "assumed"
+      },
+      "days_since_prior_inspection": {
+        "availability": "Constructed as calendar days from the most recent strictly earlier Initial filing. Missing only when no earlier Initial filing exists; such rows are excluded by the population rule. Assumed available at prediction time.",
+        "source": "Constructed from live Socrata Initial rows using Boiler ID and Inspection Date; https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+        "status": "assumed"
+      },
+      "inspection_date": {
+        "availability": "Observed as Inspection Date; parsed to event timestamp and used for split windows and strict prior-only ordering.",
+        "source": "Live Socrata export header and rows; https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+        "status": "verified"
+      },
+      "inspection_type": {
+        "availability": "Observed as Inspection Type; assumed scheduled before the inspection. Current snapshot does not prove historical pre-inspection visibility. Missing values are left missing.",
+        "source": "Live Socrata export header and rows; https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+        "status": "assumed"
+      },
+      "inspection_year": {
+        "availability": "Derived from the scored Inspection Date; used as calendar context and split-year validation.",
+        "source": "Constructed from the observed Inspection Date column; https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+        "status": "verified"
+      },
+      "pressure_type": {
+        "availability": "Observed as Pressure Type; assumed known before the inspection. Current snapshot does not prove historical pre-inspection visibility. Missing values are left missing.",
+        "source": "Live Socrata export header and rows; https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+        "status": "assumed"
+      },
+      "prior_defect_count": {
+        "availability": "Constructed from strictly earlier Initial filings with Defects Exist Yes. Earlier missing labels are not counted as No; no current-row or later-row label is used. Assumed available at prediction time.",
+        "source": "Constructed from live Socrata Initial rows using Boiler ID, Inspection Date, and Defects Exist; https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+        "status": "assumed"
+      },
+      "prior_inspection_count": {
+        "availability": "Constructed from strictly earlier Initial filings, including earlier filings with missing Defects Exist. No current-row or later-row information is used. Assumed available at prediction time.",
+        "source": "Constructed from live Socrata Initial rows using Boiler ID and Inspection Date; https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+        "status": "assumed"
+      },
+      "tracking_number": {
+        "availability": "Observed in source rows as Tracking Number; shipped as the stable row ID.",
+        "source": "Live Socrata export header and rows; https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+        "status": "verified"
+      }
+    },
+    "limitations": [
+      "Current-vintage Socrata snapshot: historical row revisions and overwrites are not observable, so pre-inspection availability is retrospective and unverified.",
+      "Scored rows are limited to train 2018-2021, eval 2023, and holdout 2025; 2022 and 2024 are embargo years and 2026 partial-year rows are not shipped.",
+      "Defects Exist is inspector-recorded and may vary by inspector and inspection type; it is not an independent engineering assessment.",
+      "Boilers repeat across years; chronological splits and prior-only features reduce but do not eliminate boiler-level overlap.",
+      "Missing Boiler Make, Pressure Type, Inspection Type, or BIN values are preserved as missing, not zero-filled; applicant and owner names and license numbers are dropped.",
+      "No publisher reporting period or publication lag is documented; timing is event-time and unverified.",
+      "No causal claim: associations may reflect building age, maintenance practices, or inspector behavior.",
+      "No label-derived group rates are constructed; prior_defect_count is a per-boiler historical count from strictly earlier Initial filings."
+    ],
+    "selection": {
+      "evidence": "Rows are Initial filings with a valid inspection date, a Yes or No Defects Exist answer, and at least one strictly earlier Initial filing for the same Boiler ID. Features use only strictly earlier inspection timestamps. Splits are fixed half-open inspection-date windows. No holdout is used to choose the target, features, thresholds, or splits.",
+      "kind": "prediction_time"
+    },
+    "training_label_timing": "unverified",
+    "use": "retrospective_research",
+    "vintage": {
+      "evidence": "The live download is the current Socrata export from the source URL. NYC Open Data is a current-vintage, daily-updated snapshot that does not expose historical row versions, so this is a retrospective reconstruction from the current snapshot rather than proof of historical operational availability. The observed header is the live first line.",
+      "kind": "current_snapshot"
+    }
+  },
+  "limitations": [
+    "The portal is a current-vintage, daily-updated snapshot; historical rows can be revised or overwritten and older versions are not retained, so this is a retrospective reconstruction rather than proof of historical operational availability.",
+    "defects_exist is inspector-recorded and may vary by inspector and inspection type; it is not an independent engineering assessment.",
+    "The source includes applicant and owner names and license numbers; the construction must drop these to avoid personal information.",
+    "Boilers repeat across years; chronological splits and prior-only features reduce but do not eliminate boiler-level overlap, so the evaluation measures forward prediction under entity overlap.",
+    "2017 and 2026 are partial years; boiler_model is sparse; the field description says true/false while observed values are Yes/No.",
+    "NYC Open Data terms disclaim warranties and ask republishers to identify source, version and modifications; our CC0 release applies only to the derived contribution.",
+    "No causal claim: associations may reflect building age, maintenance practices, or inspector behavior.",
+    "Current-vintage Socrata snapshot: historical row revisions and overwrites are not observable, so pre-inspection availability is retrospective and unverified.",
+    "Scored rows are limited to train 2018-2021, eval 2023, and holdout 2025; 2022 and 2024 are embargo years and 2026 partial-year rows are not shipped.",
+    "Defects Exist is inspector-recorded and may vary by inspector and inspection type; it is not an independent engineering assessment.",
+    "Boilers repeat across years; chronological splits and prior-only features reduce but do not eliminate boiler-level overlap.",
+    "Missing Boiler Make, Pressure Type, Inspection Type, or BIN values are preserved as missing, not zero-filled; applicant and owner names and license numbers are dropped.",
+    "No publisher reporting period or publication lag is documented; timing is event-time and unverified.",
+    "No label-derived group rates are constructed; prior_defect_count is a per-boiler historical count from strictly earlier Initial filings.",
+    "No uncertainty interval; observed differences do not establish universal headroom"
+  ],
+  "qualification": {
+    "gate_version": "1.6.1",
+    "ok": true
+  }
+}

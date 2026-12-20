@@ -1,0 +1,138 @@
+{
+  "construction": {
+    "access_recipe": "GET https://data.cityofnewyork.us/api/v3/views/52dp-yji6/export.csv?accessType=DOWNLOAD; parse inspection_date as MM/DD/YYYY HH:MM:SS; keep report_type == 'Initial'; map defects_exist Yes/No to 1/0; drop applicant/owner names and license numbers; compute prior-history features only from rows with strictly earlier inspection_date.",
+    "expected_size": "909,079 rows x 21 columns observed via the Socrata API; approximately 100-200 MB uncompressed CSV (estimate).",
+    "format": "CSV (Socrata export); one row per compliance filing; 21 columns.",
+    "source_examples": "defects_exist among 882,722 Initial filings: 'No' 812,629, 'Yes' 70,093; report_type: Initial 882,722, Subsequent 23,529, BNR 2,682, Ext 146; inspection_type: External and Internal; pressure_type: Low Pressure and High Pressure; 117,093 distinct boiler_id values."
+  },
+  "dataset_id": "nyc-dob-boiler-defects",
+  "evidence": [
+    {
+      "claim": "The dataset documents a binary defects field and its expected values.",
+      "quote": "This indicates if any defects were found during the inspection. Expected values: \u2022 true = Defects were found \u2022 false = Defects were not found",
+      "url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data"
+    },
+    {
+      "claim": "The dataset covers annual compliance filings for low- and high-pressure boilers.",
+      "quote": "Annual compliance filings for high and low pressure boilers installed in buildings.",
+      "url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data"
+    },
+    {
+      "claim": "The publisher-designated attribution is the Department of Buildings (DOB).",
+      "quote": "\"attribution\" : \"Department of Buildings (DOB)\"",
+      "url": "https://data.cityofnewyork.us/api/views/52dp-yji6.json"
+    },
+    {
+      "claim": "NYC Local Law 11 requires public data sets to be available without license or usage restrictions.",
+      "quote": "requires that data sets must be available without registration requirement, license requirement, or usage restrictions",
+      "url": "https://cityofnewyork.github.io/opendatatsm/publicpolicies.html"
+    },
+    {
+      "claim": "Initial filings contain 70,093 defect-positive and 812,629 defect-negative records.",
+      "quote": "[{\"defects_exist\":\"No\",\"count\":\"812629\"},{\"defects_exist\":\"Yes\",\"count\":\"70093\"}]",
+      "url": "https://data.cityofnewyork.us/resource/52dp-yji6.json?$select=defects_exist,count(*)&$group=defects_exist&$where=report_type='Initial'"
+    },
+    {
+      "claim": "Initial filings dominate the 909,079-row dataset.",
+      "quote": "[{\"report_type\":\"BNR\",\"count\":\"2682\"},{\"report_type\":\"Ext\",\"count\":\"146\"},{\"report_type\":\"Initial\",\"count\":\"882722\"},{\"report_type\":\"Subsequent\",\"count\":\"23529\"}]",
+      "url": "https://data.cityofnewyork.us/resource/52dp-yji6.json?$select=report_type,count(*)&$group=report_type"
+    },
+    {
+      "claim": "Internal inspections have a higher observed defect rate than external inspections.",
+      "quote": "{\"inspection_type\":\"Internal\",\"defects_exist\":\"Yes\",\"count\":\"1159\"}",
+      "url": "https://data.cityofnewyork.us/resource/52dp-yji6.json?$select=inspection_type,defects_exist,count(*)&$group=inspection_type,defects_exist&$where=report_type='Initial'"
+    }
+  ],
+  "limitations": [
+    "The portal is a current-vintage, daily-updated snapshot; historical rows can be revised or overwritten and older versions are not retained, so this is a retrospective reconstruction rather than proof of historical operational availability.",
+    "defects_exist is inspector-recorded and may vary by inspector and inspection type; it is not an independent engineering assessment.",
+    "The source includes applicant and owner names and license numbers; the construction must drop these to avoid personal information.",
+    "Boilers repeat across years; chronological splits and prior-only features reduce but do not eliminate boiler-level overlap, so the evaluation measures forward prediction under entity overlap.",
+    "2017 and 2026 are partial years; boiler_model is sparse; the field description says true/false while observed values are Yes/No.",
+    "NYC Open Data terms disclaim warranties and ask republishers to identify source, version and modifications; our CC0 release applies only to the derived contribution.",
+    "No causal claim: associations may reflect building age, maintenance practices, or inspector behavior."
+  ],
+  "reason": "NYC DOB's DOB NOW: Safety Boiler is a directly downloadable, well-documented municipal inspection dataset with a clean binary defects_exist field, 882,722 initial filings (70,093 defect-positive) across 117,093 boilers from 2017-2026, and an explicit statutory open-data basis: NYC Local Law 11 of 2012, \u00a7 23-502(d), requires public data sets to be available without registration, license, or usage restrictions.",
+  "source": {
+    "attribution": "Department of Buildings (DOB)",
+    "citation": "",
+    "documentation_url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+    "license": "NYC Open Data Terms of Use - no license requirement or usage restrictions (Local Law 11 of 2012, \u00a7 23-502(d))",
+    "publisher": "New York City Department of Buildings (DOB), via NYC Open Data",
+    "redistribution": true,
+    "terms_excerpt": "requires that data sets must be available without registration requirement, license requirement, or usage restrictions",
+    "terms_url": "https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+    "urls": [
+      "https://data.cityofnewyork.us/api/v3/views/52dp-yji6/export.csv?accessType=DOWNLOAD"
+    ]
+  },
+  "task": {
+    "decision_user": "A building owner/manager or NYC Department of Buildings Boiler Unit planner deciding which boilers to prioritize for preventive maintenance or follow-up before the annual inspection.",
+    "features": [
+      {
+        "availability": "Observed as Boiler Make; assumed known from the boiler record or prior filings before the scored inspection. Current snapshot does not prove historical pre-inspection visibility. Missing values are left missing.",
+        "evidence_url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+        "meaning": "Manufacturer recorded for the boiler.",
+        "name": "boiler_make"
+      },
+      {
+        "availability": "Observed as Pressure Type; assumed known before the inspection. Current snapshot does not prove historical pre-inspection visibility. Missing values are left missing.",
+        "evidence_url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+        "meaning": "Low-pressure or high-pressure boiler category.",
+        "name": "pressure_type"
+      },
+      {
+        "availability": "Observed as Inspection Type; assumed scheduled before the inspection. Current snapshot does not prove historical pre-inspection visibility. Missing values are left missing.",
+        "evidence_url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+        "meaning": "Internal DOB staff inspection or External owner-hired inspector inspection.",
+        "name": "inspection_type"
+      },
+      {
+        "availability": "Derived from the first character of Boiler ID; the full code-to-borough mapping is not independently quoted, so the shipped value is the first-character code and is assumed available before the inspection.",
+        "evidence_url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+        "meaning": "Borough code taken from the first character of Boiler ID.",
+        "name": "borough"
+      },
+      {
+        "availability": "Constructed from strictly earlier filings at the same BIN; missing BIN is left missing, not zero. Assumed available at prediction time because the current snapshot does not prove historical row visibility.",
+        "evidence_url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+        "meaning": "Number of distinct boiler devices recorded at the same BIN in strictly earlier filings.",
+        "name": "building_boiler_count"
+      },
+      {
+        "availability": "Constructed from strictly earlier Initial filings with Defects Exist Yes. Earlier missing labels are not counted as No; no current-row or later-row label is used. Assumed available at prediction time.",
+        "evidence_url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+        "meaning": "Number of the boiler's strictly earlier Initial inspections with Defects Exist Yes.",
+        "name": "prior_defect_count"
+      },
+      {
+        "availability": "Constructed from strictly earlier Initial filings, including earlier filings with missing Defects Exist. No current-row or later-row information is used. Assumed available at prediction time.",
+        "evidence_url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+        "meaning": "Number of the boiler's strictly earlier Initial inspections.",
+        "name": "prior_inspection_count"
+      },
+      {
+        "availability": "Constructed as calendar days from the most recent strictly earlier Initial filing. Missing only when no earlier Initial filing exists; such rows are excluded by the population rule. Assumed available at prediction time.",
+        "evidence_url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+        "meaning": "Calendar days since the boiler's most recent strictly earlier Initial inspection.",
+        "name": "days_since_prior_inspection"
+      },
+      {
+        "availability": "Derived from the scored Inspection Date; used as calendar context and split-year validation.",
+        "evidence_url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+        "meaning": "Calendar year of the scored inspection date.",
+        "name": "inspection_year"
+      }
+    ],
+    "outcome_horizon": "The next initial annual inspection conducted in that calendar year, typically within 12 months.",
+    "population": "Initial annual compliance filings where Report Type is Initial, for low- and high-pressure boilers, with a recorded Inspection Date, a Yes or No Defects Exist answer, and at least one strictly earlier Initial filing for the same Boiler ID. Scored rows are restricted to the frozen windows train 2018-2021, eval 2023, and holdout 2025; 2022 and 2024 are embargo years usable only as earlier history, and 2026 partial-year rows in the current snapshot are outside the frozen windows and are not shipped. Subsequent, correction, BNR, and Ext report types and rows with missing labels are excluded. Missing Pressure Type values are preserved as missing, not imputed.",
+    "prediction_time": "Before the scored annual inspection, using only filings with strictly earlier inspection dates for the same boiler and building. No publisher reporting lag is documented; event-time availability is unverified. Fixed scored windows are train 2018-2021, eval 2023, and holdout 2025, with 2022 and 2024 as embargo years.",
+    "question": "Will this New York City boiler's next initial annual compliance inspection find at least one defect?",
+    "simple_references": "Majority class of no defects, about 92 percent; persistence from prior_defect_count on the same boiler; calendar and identity controls using borough, pressure type, inspection type, and inspection year.",
+    "split_policy": "Chronological by inspection date: train 2018-01-01 to 2021-12-31; eval 2023-01-01 to 2023-12-31; holdout 2025-01-01 to 2025-12-31. Use 2022 and 2024 as 12-month embargo years: rows in those years are excluded from model fitting and evaluation but may be used as strictly earlier prior-history inputs. Freeze before any performance measurement.",
+    "target": "1 if defects_exist == 'Yes' on the boiler's next initial annual compliance inspection; 0 if 'No'.",
+    "usefulness": "Prioritize boilers for preventive maintenance and follow-up before the annual inspection from equipment, building, and prior-inspection history. It is not a copy of a field because the label is the current inspection outcome and all post-inspection fields, applicant identity, owner identity, and license numbers are excluded."
+  },
+  "title": "Will a New York City boiler's next annual compliance inspection find defects? Forward prediction from DOB NOW: Safety Boiler filings",
+  "verdict": "ready"
+}

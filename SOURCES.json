@@ -1,0 +1,23 @@
+{
+  "publisher-terms.snapshot": {
+    "url": "https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+    "bytes": 8771,
+    "sha256": "c1da5afe9ece362f57e0f351ff20e954f046a173c3a0d643b4c100d846977e33",
+    "retrieved_at_unix": 1797757176.061203,
+    "transport_attempts": 1
+  },
+  "publisher-documentation.snapshot": {
+    "url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data",
+    "bytes": 584392,
+    "sha256": "79a6df0a9a7e0c2f355d011e03fc61fd582f45e3297c4cfb0487016e8d5c8107",
+    "retrieved_at_unix": 1797757177.3819785,
+    "transport_attempts": 1
+  },
+  "nyc_dob_now_safety_boiler_52dp-yji6.csv": {
+    "url": "https://data.cityofnewyork.us/api/v3/views/52dp-yji6/export.csv?accessType=DOWNLOAD",
+    "bytes": 198768007,
+    "sha256": "e128c0b2bc55f162507c29d6285774589b7ea7ea03f4c04dabc343879e4baa2f",
+    "retrieved_at_unix": 1797757209.7155359,
+    "transport_attempts": 1
+  }
+}
