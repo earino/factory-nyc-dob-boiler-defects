@@ -1,0 +1,314 @@
+{
+  "artifact_version": "0bb2eebee22958d16087c5effd2bb330607201041fec75350e788a40eec85e34",
+  "assets": {
+    "LICENSE-EVIDENCE.json": {
+      "bytes": 766,
+      "download": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/download/v-3e073c54b80b7247/LICENSE-EVIDENCE.json",
+      "hf_path": "LICENSE-EVIDENCE.json",
+      "sha256": "164d1b0fca3a3d3b61502c5d0a6a232edca6191849adaccb1677997f3b32c85c"
+    },
+    "LICENSE.md": {
+      "bytes": 920,
+      "download": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/download/v-3e073c54b80b7247/LICENSE.md",
+      "hf_path": "LICENSE.md",
+      "sha256": "4aef1a38fbff3bd17ed84f1e5c6fedc662e198f057642d1502a14061f80c2ed3"
+    },
+    "README.md": {
+      "bytes": 4682,
+      "download": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/download/v-3e073c54b80b7247/README.md",
+      "hf_path": "README.md",
+      "sha256": "35880e6bf7f715e863d9c1890a5171361e8d2a2123ec459c78a39aa39d988dbe"
+    },
+    "SOURCES.json": {
+      "bytes": 948,
+      "download": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/download/v-3e073c54b80b7247/SOURCES.json",
+      "hf_path": "SOURCES.json",
+      "sha256": "7a7855f7be1991a35962c51d5ab4da30c3ead827b752292bd302ae035b8ab09c"
+    },
+    "evaluation.json": {
+      "bytes": 2023,
+      "download": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/download/v-3e073c54b80b7247/evaluation.json",
+      "hf_path": "evaluation.json",
+      "sha256": "1d641a930e51c356f2375a1fb78f4d7566025a84e68412cc2e655b48e71b8037"
+    },
+    "extract__meta.json": {
+      "bytes": 1481,
+      "download": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/download/v-3e073c54b80b7247/extract__meta.json",
+      "hf_path": "extract/meta.json",
+      "sha256": "3962be04a82175326cdddc62bfbe2b651a6935fb01728a3958e265acbb22e07b"
+    },
+    "extract__private__holdout.csv": {
+      "bytes": 10842026,
+      "download": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/download/v-3e073c54b80b7247/extract__private__holdout.csv",
+      "hf_path": "extract/private/holdout.csv",
+      "sha256": "eedd47cc785ba83caa4f28af1c13d83671a947e8a526f7d9c3f0d98eac5aedea"
+    },
+    "extract__public__eval.csv": {
+      "bytes": 10827604,
+      "download": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/download/v-3e073c54b80b7247/extract__public__eval.csv",
+      "hf_path": "extract/public/eval.csv",
+      "sha256": "b956ac29c8ff04f8bfe76996b861f214742d995a42355c7a024c63713340fbd3"
+    },
+    "extract__public__train.csv": {
+      "bytes": 35927186,
+      "download": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/download/v-3e073c54b80b7247/extract__public__train.csv",
+      "hf_path": "extract/public/train.csv",
+      "sha256": "5cf5269eb7da9e7b435f8a558f41ebebd3fe0e0caf5c3d4589a35c985fdf93c2"
+    },
+    "extract__quality.json": {
+      "bytes": 23077,
+      "download": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/download/v-3e073c54b80b7247/extract__quality.json",
+      "hf_path": "extract/quality.json",
+      "sha256": "17c4c58de7fbb9f333fa10588e9b0b864c2b382978746cdfbf6b344ae5db97e0"
+    },
+    "get_dataset.py": {
+      "bytes": 3680,
+      "download": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/download/v-3e073c54b80b7247/get_dataset.py",
+      "hf_path": "get_dataset.py",
+      "sha256": "fad89222d50f9d9709225c34909be74c591df409c08b8b5951eba9d3cadfdd48"
+    },
+    "qualification.json": {
+      "bytes": 19162,
+      "download": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/download/v-3e073c54b80b7247/qualification.json",
+      "hf_path": "qualification.json",
+      "sha256": "893a8e62556699cf9397a90e357442f6d2a22cd53385b33e2416295f3caf641e"
+    },
+    "reproduction__LICENSE-CC0-1.0.txt": {
+      "bytes": 7048,
+      "download": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/download/v-3e073c54b80b7247/reproduction__LICENSE-CC0-1.0.txt",
+      "hf_path": "reproduction/LICENSE-CC0-1.0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    "reproduction__LICENSE-MIT.txt": {
+      "bytes": 1124,
+      "download": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/download/v-3e073c54b80b7247/reproduction__LICENSE-MIT.txt",
+      "hf_path": "reproduction/LICENSE-MIT.txt",
+      "sha256": "56b932ff064e5da113ae10175c8546325f64f26e1ece71683ffcbf8b2304fe1c"
+    },
+    "reproduction__artifact_scrub.py": {
+      "bytes": 11369,
+      "download": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/download/v-3e073c54b80b7247/reproduction__artifact_scrub.py",
+      "hf_path": "reproduction/artifact_scrub.py",
+      "sha256": "8c663253e691a7b8751f9c853b40a3752a833360caafb1ea8e8f534e64af4b68"
+    },
+    "reproduction__build.py": {
+      "bytes": 24622,
+      "download": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/download/v-3e073c54b80b7247/reproduction__build.py",
+      "hf_path": "reproduction/build.py",
+      "sha256": "cf14844c5d8d9240e685be2658efa57a91382803b086e9b3f4486f05d8353d01"
+    },
+    "reproduction__construction.json": {
+      "bytes": 22676,
+      "download": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/download/v-3e073c54b80b7247/reproduction__construction.json",
+      "hf_path": "reproduction/construction.json",
+      "sha256": "29c72fdd557c2a9887dbeb9aa270ba626aeb284e4a899b18fba317edec535d0e"
+    },
+    "reproduction__dataset_package.py": {
+      "bytes": 7927,
+      "download": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/download/v-3e073c54b80b7247/reproduction__dataset_package.py",
+      "hf_path": "reproduction/dataset_package.py",
+      "sha256": "c2364defe58dcc99322be59a1bb04894ce00e823ce37afeb37bc31012f744327"
+    },
+    "reproduction__dataset_run.py": {
+      "bytes": 12381,
+      "download": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/download/v-3e073c54b80b7247/reproduction__dataset_run.py",
+      "hf_path": "reproduction/dataset_run.py",
+      "sha256": "8085fae14d6e93b852e692e18c1ef72113a3601f48f78901b6d1ae6db278de57"
+    },
+    "reproduction__get_dataset.py": {
+      "bytes": 3680,
+      "download": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/download/v-3e073c54b80b7247/reproduction__get_dataset.py",
+      "hf_path": "reproduction/get_dataset.py",
+      "sha256": "fad89222d50f9d9709225c34909be74c591df409c08b8b5951eba9d3cadfdd48"
+    },
+    "reproduction__leakage_battery.py": {
+      "bytes": 17379,
+      "download": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/download/v-3e073c54b80b7247/reproduction__leakage_battery.py",
+      "hf_path": "reproduction/leakage_battery.py",
+      "sha256": "adbf7ee0aca0012b78cc1f1e4aeb968a23717cae30f66a02e080215e75f830e3"
+    },
+    "reproduction__provenance.json": {
+      "bytes": 573,
+      "download": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/download/v-3e073c54b80b7247/reproduction__provenance.json",
+      "hf_path": "reproduction/provenance.json",
+      "sha256": "109a3e22cdc4b4a3d7f51bfa664bc2c3a690f05f875186b15fdbceac696edc95"
+    },
+    "reproduction__qualify_dataset.py": {
+      "bytes": 66067,
+      "download": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/download/v-3e073c54b80b7247/reproduction__qualify_dataset.py",
+      "hf_path": "reproduction/qualify_dataset.py",
+      "sha256": "bff6d43d0904182e2612c32bab702e41addbf389904a236c209e78be39e37a6b"
+    },
+    "reproduction__recovery_recipes.py": {
+      "bytes": 17609,
+      "download": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/download/v-3e073c54b80b7247/reproduction__recovery_recipes.py",
+      "hf_path": "reproduction/recovery_recipes.py",
+      "sha256": "f64c542fcda232169c95ace17421b45275194b934938c0ea4c9b68e6f844ad0e"
+    },
+    "reproduction__requirements.txt": {
+      "bytes": 160,
+      "download": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/download/v-3e073c54b80b7247/reproduction__requirements.txt",
+      "hf_path": "reproduction/requirements.txt",
+      "sha256": "5c72f3268174d20364624f76680e189c408a05dba2e7b8cfe12d077b3865e7f0"
+    },
+    "reproduction__source.json": {
+      "bytes": 12811,
+      "download": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/download/v-3e073c54b80b7247/reproduction__source.json",
+      "hf_path": "reproduction/source.json",
+      "sha256": "b75e34b0bf5f9452cde256c090ef57828b44fb6f0026e81c7001237432f243a3"
+    },
+    "reproduction__source_io.py": {
+      "bytes": 6405,
+      "download": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/download/v-3e073c54b80b7247/reproduction__source_io.py",
+      "hf_path": "reproduction/source_io.py",
+      "sha256": "4523814fd66138392398b04bf4b9e880a188c5146b035717d61fb4f2e35a7265"
+    },
+    "reproduction__train.py": {
+      "bytes": 2500,
+      "download": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/download/v-3e073c54b80b7247/reproduction__train.py",
+      "hf_path": "reproduction/train.py",
+      "sha256": "a3c6bcf13735bc85c52129ded68f839090dffdc266ebc3810dc61b2e6ea5e7e8"
+    },
+    "reproduction__validate.py": {
+      "bytes": 1277,
+      "download": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/download/v-3e073c54b80b7247/reproduction__validate.py",
+      "hf_path": "reproduction/validate.py",
+      "sha256": "b597e7f84fed614e64b4a86fbecbd6ec0145916a24d0d221a796586976418e7b"
+    },
+    "reproduction__validate.sh": {
+      "bytes": 482,
+      "download": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/download/v-3e073c54b80b7247/reproduction__validate.sh",
+      "hf_path": "reproduction/validate.sh",
+      "sha256": "3f06ca48f11c2e05d331b4d8394284925de660c1d4b086d2f8243959e83b7e6d"
+    },
+    "source-checks.json": {
+      "bytes": 5320,
+      "download": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/download/v-3e073c54b80b7247/source-checks.json",
+      "hf_path": "source-checks.json",
+      "sha256": "34632fd826610679ea21a23cd477ed1312575a455a7cb4dd49cfb7ba1533d23e"
+    },
+    "source-snapshot.tar.gz": {
+      "bytes": 27926699,
+      "download": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/download/v-3e073c54b80b7247/source-snapshot.tar.gz",
+      "hf_path": "source-snapshot.tar.gz",
+      "sha256": "1e2856add9d4c27431ec3e85b1734dd3150a02b73085a74748995e6c1c636d7e"
+    },
+    "verify_dataset.py": {
+      "bytes": 1276,
+      "download": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/download/v-3e073c54b80b7247/verify_dataset.py",
+      "hf_path": "verify_dataset.py",
+      "sha256": "f4a4bb7f565cdbd075c520621f881876b491eaed91a5e6e70afb31e4753f9834"
+    }
+  },
+  "baseline": {
+    "metrics": {
+      "Validation calendar_identity auc": 0.5780866020288091,
+      "Validation calendar_identity brier": 0.08332154904716937,
+      "Validation full_model auc": 0.7284933158848562,
+      "Validation full_model brier": 0.06485598929610555,
+      "Validation majority_prior auc": 0.5,
+      "Validation majority_prior brier": 0.07026035123491385,
+      "Validation persistence auc": 0.7048659334597975,
+      "Validation persistence brier": 0.06643745777525174
+    },
+    "scope": "Existing unmodified runner baseline on public validation only; no holdout scoring"
+  },
+  "configs": [],
+  "dataset": "nyc-dob-boiler-defects",
+  "documents": [
+    [
+      "README.md",
+      "Loading and reproduction"
+    ],
+    [
+      "evaluation.json",
+      "Measured baseline"
+    ],
+    [
+      "LICENSE.md",
+      "Licence and attribution"
+    ]
+  ],
+  "domain": "New York City Department of Buildings (DOB), via NYC Open Data",
+  "evaluation_use": "retrospective_research",
+  "github_repository": "earino/factory-nyc-dob-boiler-defects",
+  "hf_repository": "earino/factory-nyc-dob-boiler-defects",
+  "licenses": {
+    "attribution": "Department of Buildings (DOB)",
+    "citation": "",
+    "code": "MIT",
+    "compilation_scope": "Our additional compilation rights only; upstream terms remain in force.",
+    "data_compilation": "CC0-1.0",
+    "source_data": "NYC Open Data Terms of Use - no license requirement or usage restrictions (Local Law 11 of 2012, § 23-502(d))"
+  },
+  "limitations": [
+    "The portal is a current-vintage, daily-updated snapshot; historical rows can be revised or overwritten and older versions are not retained, so this is a retrospective reconstruction rather than proof of historical operational availability.",
+    "defects_exist is inspector-recorded and may vary by inspector and inspection type; it is not an independent engineering assessment.",
+    "The source includes applicant and owner names and license numbers; the construction must drop these to avoid personal information.",
+    "Boilers repeat across years; chronological splits and prior-only features reduce but do not eliminate boiler-level overlap, so the evaluation measures forward prediction under entity overlap.",
+    "2017 and 2026 are partial years; boiler_model is sparse; the field description says true/false while observed values are Yes/No.",
+    "NYC Open Data terms disclaim warranties and ask republishers to identify source, version and modifications; our CC0 release applies only to the derived contribution.",
+    "No causal claim: associations may reflect building age, maintenance practices, or inspector behavior.",
+    "Current-vintage Socrata snapshot: historical row revisions and overwrites are not observable, so pre-inspection availability is retrospective and unverified.",
+    "Scored rows are limited to train 2018-2021, eval 2023, and holdout 2025; 2022 and 2024 are embargo years and 2026 partial-year rows are not shipped.",
+    "Defects Exist is inspector-recorded and may vary by inspector and inspection type; it is not an independent engineering assessment.",
+    "Boilers repeat across years; chronological splits and prior-only features reduce but do not eliminate boiler-level overlap.",
+    "Missing Boiler Make, Pressure Type, Inspection Type, or BIN values are preserved as missing, not zero-filled; applicant and owner names and license numbers are dropped.",
+    "No publisher reporting period or publication lag is documented; timing is event-time and unverified.",
+    "No label-derived group rates are constructed; prior_defect_count is a per-boiler historical count from strictly earlier Initial filings.",
+    "No uncertainty interval; observed differences do not establish universal headroom"
+  ],
+  "post": {
+    "paragraphs": [
+      "Will this New York City boiler's next initial annual compliance inspection find at least one defect?",
+      "Population: Initial annual compliance filings where Report Type is Initial, for low- and high-pressure boilers, with a recorded Inspection Date, a Yes or No Defects Exist answer, and at least one strictly earlier Initial filing for the same Boiler ID. Scored rows are restricted to the frozen windows train 2018-2021, eval 2023, and holdout 2025; 2022 and 2024 are embargo years usable only as earlier history, and 2026 partial-year rows in the current snapshot are outside the frozen windows and are not shipped. Subsequent, correction, BNR, and Ext report types and rows with missing labels are excluded. Missing Pressure Type values are preserved as missing, not imputed.",
+      "Target: 1 if defects_exist == 'Yes' on the boiler's next initial annual compliance inspection; 0 if 'No'.",
+      "Prediction time: Before the scored annual inspection, using only filings with strictly earlier inspection dates for the same boiler and building. No publisher reporting lag is documented; event-time availability is unverified. Fixed scored windows are train 2018-2021, eval 2023, and holdout 2025, with 2022 and 2024 as embargo years.",
+      "Splits: Chronological by inspection date: train 2018-01-01 to 2021-12-31; eval 2023-01-01 to 2023-12-31; holdout 2025-01-01 to 2025-12-31. Use 2022 and 2024 as 12-month embargo years: rows in those years are excluded from model fitting and evaluation but may be used as strictly earlier prior-history inputs. Freeze before any performance measurement.",
+      "Outcome horizon: The next initial annual inspection conducted in that calendar year, typically within 12 months.",
+      "Inputs: boiler_make: Manufacturer recorded for the boiler.; pressure_type: Low-pressure or high-pressure boiler category.; inspection_type: Internal DOB staff inspection or External owner-hired inspector inspection.; borough: Borough code taken from the first character of Boiler ID.; building_boiler_count: Number of distinct boiler devices recorded at the same BIN in strictly earlier filings.; prior_defect_count: Number of the boiler's strictly earlier Initial inspections with Defects Exist Yes.; prior_inspection_count: Number of the boiler's strictly earlier Initial inspections.; days_since_prior_inspection: Calendar days since the boiler's most recent strictly earlier Initial inspection.; inspection_year: Calendar year of the scored inspection date."
+    ],
+    "title": "Nyc Dob Boiler Defects"
+  },
+  "publication_commits": {
+    "github": "9d05b53900d734ec7f364b410dd1c4573582238a",
+    "huggingface": "d759ecdd6daf02bd46e9c5815940ed8578638ebc"
+  },
+  "qualification": {
+    "gate_version": "1.6.1",
+    "result": "PASSED"
+  },
+  "record_sha256": "24b7205d51ef29b4184e8a6bf6fcb2beeb61a41f52c5caa321a472b9aae9bbd7",
+  "release_date": "2026-12-20",
+  "release_schema": "factory-1",
+  "release_tag": "v-3e073c54b80b7247",
+  "schema_version": 1,
+  "site_revision": 1,
+  "source": {
+    "name": "New York City Department of Buildings (DOB), via NYC Open Data",
+    "url": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Safety-Boiler/52dp-yji6/about_data"
+  },
+  "splits": {
+    "eval": {
+      "rows": 93251
+    },
+    "holdout": {
+      "rows": 93567
+    },
+    "train": {
+      "rows": 309206
+    }
+  },
+  "summary": "Will this New York City boiler's next initial annual compliance inspection find at least one defect?",
+  "task_type": "binary-classification",
+  "title": "Nyc Dob Boiler Defects",
+  "urls": {
+    "catalog": "https://earino.github.io/dataset-factory-site/",
+    "github": "https://github.com/earino/factory-nyc-dob-boiler-defects",
+    "github_release": "https://github.com/earino/factory-nyc-dob-boiler-defects/releases/tag/v-3e073c54b80b7247",
+    "huggingface": "https://huggingface.co/datasets/earino/factory-nyc-dob-boiler-defects",
+    "huggingface_version": "https://huggingface.co/datasets/earino/factory-nyc-dob-boiler-defects/tree/v-3e073c54b80b7247",
+    "version": "https://earino.github.io/factory-nyc-dob-boiler-defects/versions/v-3e073c54b80b7247/",
+    "website": "https://earino.github.io/factory-nyc-dob-boiler-defects/"
+  }
+}

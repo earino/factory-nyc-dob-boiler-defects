@@ -15,6 +15,14 @@ configs:
     path: extract/private/holdout.csv
 ---
 
+<!-- dataset-factory:links -->
+**Dataset Factory · v-3e073c54b80b7247**
+
+[Dataset website](https://earino.github.io/factory-nyc-dob-boiler-defects/versions/v-3e073c54b80b7247/) · [GitHub release](https://github.com/earino/factory-nyc-dob-boiler-defects/releases/tag/v-3e073c54b80b7247) · [Hugging Face](https://huggingface.co/datasets/earino/factory-nyc-dob-boiler-defects/tree/v-3e073c54b80b7247) · [Catalogue](https://earino.github.io/dataset-factory-site/)
+
+Artifact: 0bb2eebee22958d16087c5effd2bb330607201041fec75350e788a40eec85e34
+<!-- /dataset-factory:links -->
+
 # Will a New York City boiler's next annual compliance inspection find defects? Forward prediction from DOB NOW: Safety Boiler filings
 
 Will this New York City boiler's next initial annual compliance inspection find at least one defect?
